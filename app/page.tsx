@@ -213,21 +213,56 @@ python research_memory.py recall "what happened when we \\
             </p>
           </div>
 
-          {/* Experiment Status */}
-          <div className="rounded-xl border border-yellow-900/50 bg-yellow-950/20 p-6">
+          {/* Results */}
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="rounded-xl border border-blue-900/50 bg-blue-950/20 p-6">
+              <h3 className="text-lg font-semibold text-blue-400 mb-4">
+                Control Group: Git + TSV
+              </h3>
+              <div className="space-y-2">
+                <Metric label="Best val_bpb" value="1.1854" />
+                <Metric label="Improvement" value="0.0039" />
+                <Metric label="Hit Rate" value="10%" />
+                <Metric label="Winning Change" value="WEIGHT_DECAY 0.2→0.1" />
+              </div>
+            </div>
+            
+            <div className="rounded-xl border border-purple-900/50 bg-purple-950/20 p-6">
+              <h3 className="text-lg font-semibold text-purple-400 mb-4">
+                Test Group: Git + Engram
+              </h3>
+              <div className="space-y-2">
+                <Metric label="Best val_bpb" value="1.1885" />
+                <Metric label="Improvement" value="0.0008" />
+                <Metric label="Hit Rate" value="10%" />
+                <Metric label="Winning Change" value="MATRIX_LR 0.04→0.03" />
+              </div>
+            </div>
+          </div>
+          
+          <div className="rounded-xl border border-red-900/50 bg-red-950/20 p-6 mt-6">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
-              <h3 className="text-lg font-semibold text-yellow-400">
-                Experiment In Progress
+              <div className="w-2 h-2 rounded-full bg-red-400" />
+              <h3 className="text-lg font-semibold text-red-400">
+                Surprising Result: Control Group Wins
               </h3>
             </div>
-            <p className="text-gray-400 text-sm">
-              Control group (Git + TSV) running. Test group (Git + Engram)
-              starts after control completes. Full results will be published
-              here with statistical analysis.
+            <p className="text-gray-400 text-sm mb-3">
+              The control group (traditional TSV approach) achieved <strong>5x better improvement</strong> than 
+              the Engram semantic memory approach. This unexpected result highlights the importance of empirical testing.
             </p>
-            <p className="text-gray-500 text-xs mt-2">
-              Last updated: March 8, 2026
+            <details className="text-gray-500 text-xs">
+              <summary className="cursor-pointer hover:text-gray-300">Possible explanations →</summary>
+              <ul className="mt-2 ml-4 space-y-1 list-disc">
+                <li>Small sample size (10 experiments each, single run)</li>
+                <li>Simple heuristic agent doesn't fully leverage semantic recall</li>
+                <li>Limited search space (7 parameters, conservative ranges)</li>
+                <li>Semantic memory overhead without sufficient context</li>
+                <li>Random variance in hyperparameter exploration</li>
+              </ul>
+            </details>
+            <p className="text-gray-500 text-xs mt-3">
+              Completed: March 8, 2026 @ 9:16 PM EST
             </p>
           </div>
         </div>
