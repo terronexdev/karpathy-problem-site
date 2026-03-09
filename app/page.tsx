@@ -151,9 +151,9 @@ python research_memory.py recall "what happened when we \\
                   Control Group (Git + TSV)
                 </h3>
                 <p className="text-gray-400 text-sm mt-1">
-                  Agents explore hyperparameters using standard autoresearch:
-                  results stored in results.tsv, decisions based on simple
-                  heuristics and keyword search.
+                  3 agents (Explorer, Refiner, Specialist), each with their own TSV.
+                  After each round, TSVs are merged — simulating git&rsquo;s branch/merge model.
+                  Agents grep the merged file to inform decisions.
                 </p>
               </div>
             </div>
@@ -166,9 +166,10 @@ python research_memory.py recall "what happened when we \\
                   Test Group (Git + Engram)
                 </h3>
                 <p className="text-gray-400 text-sm mt-1">
-                  Same agents, same search space. But before each experiment,
-                  agents query Engram for semantically relevant prior results.
-                  Decisions are informed by meaning, not keywords.
+                  Same 3 agents, same search space. One shared Engram file.
+                  Before each experiment, agents query Engram semantically —
+                  getting results from all agents ranked by relevance. No merge
+                  step needed.
                 </p>
               </div>
             </div>
@@ -213,58 +214,83 @@ python research_memory.py recall "what happened when we \\
             </p>
           </div>
 
-          {/* Results */}
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="rounded-xl border border-blue-900/50 bg-blue-950/20 p-6">
-              <h3 className="text-lg font-semibold text-blue-400 mb-4">
-                Control Group: Git + TSV
-              </h3>
-              <div className="space-y-2">
-                <Metric label="Best val_bpb" value="1.1854" />
-                <Metric label="Improvement" value="0.0039" />
-                <Metric label="Hit Rate" value="10%" />
-                <Metric label="Winning Change" value="WEIGHT_DECAY 0.2→0.1" />
-              </div>
-            </div>
-            
-            <div className="rounded-xl border border-purple-900/50 bg-purple-950/20 p-6">
-              <h3 className="text-lg font-semibold text-purple-400 mb-4">
-                Test Group: Git + Engram
-              </h3>
-              <div className="space-y-2">
-                <Metric label="Best val_bpb" value="1.1885" />
-                <Metric label="Improvement" value="0.0008" />
-                <Metric label="Hit Rate" value="10%" />
-                <Metric label="Winning Change" value="MATRIX_LR 0.04→0.03" />
-              </div>
-            </div>
-          </div>
-          
-          <div className="rounded-xl border border-red-900/50 bg-red-950/20 p-6 mt-6">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-2 h-2 rounded-full bg-red-400" />
-              <h3 className="text-lg font-semibold text-red-400">
-                Surprising Result: Control Group Wins
+          {/* Round 2 - Multi-Agent (Active) */}
+          <div className="rounded-xl border border-green-900/50 bg-green-950/20 p-6 mb-6">
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+              <h3 className="text-lg font-semibold text-green-400">
+                Round 2: Multi-Agent Experiment (In Progress)
               </h3>
             </div>
-            <p className="text-gray-400 text-sm mb-3">
-              The control group (traditional TSV approach) achieved <strong>5x better improvement</strong> than 
-              the Engram semantic memory approach. This unexpected result highlights the importance of empirical testing.
+            <p className="text-gray-400 text-sm mb-4">
+              3 agents with distinct strategies — Explorer (aggressive), Refiner
+              (conservative), Specialist (LR-focused) — interleaved on a single GPU.
+              Control group uses separate TSVs merged after each round (simulating git).
+              Test group will use shared Engram semantic memory.
             </p>
-            <details className="text-gray-500 text-xs">
-              <summary className="cursor-pointer hover:text-gray-300">Possible explanations →</summary>
-              <ul className="mt-2 ml-4 space-y-1 list-disc">
-                <li>Small sample size (10 experiments each, single run)</li>
-                <li>Simple heuristic agent doesn't fully leverage semantic recall</li>
-                <li>Limited search space (7 parameters, conservative ranges)</li>
-                <li>Semantic memory overhead without sufficient context</li>
-                <li>Random variance in hyperparameter exploration</li>
-              </ul>
-            </details>
+            <h4 className="text-sm font-semibold text-gray-300 mb-3">
+              Control Group Progress (8-hour run)
+            </h4>
+            <div className="space-y-3">
+              <div className="flex justify-between items-center border-b border-gray-800 pb-2">
+                <span className="text-sm text-gray-400">Agent 1 &mdash; Explorer</span>
+                <span className="font-mono text-white">1.1859</span>
+              </div>
+              <div className="flex justify-between items-center border-b border-gray-800 pb-2">
+                <span className="text-sm text-gray-400">Agent 2 &mdash; Refiner</span>
+                <span className="font-mono text-green-400 font-bold">1.1849</span>
+              </div>
+              <div className="flex justify-between items-center border-b border-gray-800 pb-2">
+                <span className="text-sm text-gray-400">Agent 3 &mdash; Specialist</span>
+                <span className="font-mono text-white">1.1886</span>
+              </div>
+            </div>
             <p className="text-gray-500 text-xs mt-3">
-              Completed: March 8, 2026 @ 9:16 PM EST
+              Round 7 of ~29 &middot; ~6.4 hours remaining &middot; Last updated: March 9, 2026 9:14 AM
             </p>
           </div>
+
+          {/* Round 1 - Single Agent (Completed) */}
+          <details className="mb-6">
+            <summary className="cursor-pointer text-gray-400 hover:text-gray-200 text-sm font-medium">
+              Round 1: Single-Agent Preliminary (Completed March 8) &rarr;
+            </summary>
+            <div className="mt-4 grid md:grid-cols-2 gap-6">
+              <div className="rounded-xl border border-blue-900/50 bg-blue-950/20 p-6">
+                <h3 className="text-lg font-semibold text-blue-400 mb-4">
+                  Control: Git + TSV
+                </h3>
+                <div className="space-y-2">
+                  <Metric label="Best val_bpb" value="1.1854" />
+                  <Metric label="Improvement" value="0.0039" />
+                  <Metric label="Hit Rate" value="10%" />
+                  <Metric label="Winning Change" value="WEIGHT_DECAY 0.2→0.1" />
+                </div>
+              </div>
+              <div className="rounded-xl border border-purple-900/50 bg-purple-950/20 p-6">
+                <h3 className="text-lg font-semibold text-purple-400 mb-4">
+                  Test: Git + Engram
+                </h3>
+                <div className="space-y-2">
+                  <Metric label="Best val_bpb" value="1.1885" />
+                  <Metric label="Improvement" value="0.0008" />
+                  <Metric label="Hit Rate" value="10%" />
+                  <Metric label="Winning Change" value="MATRIX_LR 0.04→0.03" />
+                </div>
+              </div>
+            </div>
+            <div className="rounded-xl border border-yellow-900/50 bg-yellow-950/20 p-5 mt-4">
+              <h4 className="text-sm font-semibold text-yellow-400 mb-2">
+                Why Round 1 Was Inconclusive
+              </h4>
+              <ul className="text-gray-400 text-xs space-y-1 list-disc ml-4">
+                <li>Single agent — didn&rsquo;t test multi-agent knowledge sharing</li>
+                <li>10 experiments — too few for HNSW semantic search to build density</li>
+                <li>Heuristic agent — couldn&rsquo;t reason about Engram&rsquo;s semantic results</li>
+                <li>These limitations motivated the multi-agent Round 2 design</li>
+              </ul>
+            </div>
+          </details>
         </div>
       </section>
 
