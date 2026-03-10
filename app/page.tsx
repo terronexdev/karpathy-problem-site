@@ -148,12 +148,11 @@ python research_memory.py recall "what happened when we \\
               </div>
               <div>
                 <h3 className="font-semibold text-white">
-                  Control Group (Git + TSV)
+                  Round 2: Multi-Agent Heuristic (TSV vs. Engram)
                 </h3>
                 <p className="text-gray-400 text-sm mt-1">
-                  3 agents (Explorer, Refiner, Specialist), each with their own TSV.
-                  After each round, TSVs are merged — simulating git&rsquo;s branch/merge model.
-                  Agents grep the merged file to inform decisions.
+                  3 agents (Explorer, Refiner, Specialist) use heuristic reasoning to tune 7 hyperparameters.
+                  One group uses separate TSVs (simulating git merge), the other uses shared Engram semantic memory.
                 </p>
               </div>
             </div>
@@ -163,13 +162,11 @@ python research_memory.py recall "what happened when we \\
               </div>
               <div>
                 <h3 className="font-semibold text-white">
-                  Test Group (Git + Engram)
+                  Round 3: Multi-Agent LLM (TSV vs. Engram)
                 </h3>
                 <p className="text-gray-400 text-sm mt-1">
-                  Same 3 agents, same search space. One shared Engram file.
-                  Before each experiment, agents query Engram semantically —
-                  getting results from all agents ranked by relevance. No merge
-                  step needed.
+                  Same 3 agents and search space, but now powered by Gemini Flash LLMs for reasoning.
+                  One group queries merged TSVs, the other queries shared Engram semantic memory.
                 </p>
               </div>
             </div>
@@ -189,7 +186,7 @@ python research_memory.py recall "what happened when we \\
         </div>
       </section>
 
-      {/* Live Results */}
+      {/* Results */}
       <section className="border-b border-gray-800">
         <div className="mx-auto max-w-4xl px-6 py-16">
           <h2 className="text-3xl font-bold text-white mb-8">
@@ -202,7 +199,7 @@ python research_memory.py recall "what happened when we \\
               Baseline (March 8, 2026)
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <Metric label="val_bpb" value="1.189" />
+              <Metric label="val_bpb" value="1.189370" />
               <Metric label="Parameters" value="11.5M" />
               <Metric label="Training Time" value="300s" />
               <Metric label="Peak VRAM" value="1.9 GB" />
@@ -214,83 +211,120 @@ python research_memory.py recall "what happened when we \\
             </p>
           </div>
 
-          {/* Round 2 - Multi-Agent (Active) */}
-          <div className="rounded-xl border border-green-900/50 bg-green-950/20 p-6 mb-6">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              <h3 className="text-lg font-semibold text-green-400">
-                Round 2: Multi-Agent Experiment (In Progress)
-              </h3>
+          {/* Experiment Summary Table */}
+          <div className="rounded-xl border border-gray-800 bg-gray-950 p-6 mb-6">
+            <h3 className="text-xl font-semibold text-white mb-4">
+              Overall Experiment Summary
+            </h3>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-800">
+                <thead>
+                  <tr>
+                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Round</th>
+                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Memory</th>
+                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Reasoning</th>
+                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Best val_bpb</th>
+                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Improvement</th>
+                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Hit Rate</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-800 text-sm">
+                  <tr>
+                    <td className="px-4 py-2 font-medium text-gray-200">R1</td>
+                    <td className="px-4 py-2 text-blue-400">TSV</td>
+                    <td className="px-4 py-2 text-yellow-400">Heuristic</td>
+                    <td className="px-4 py-2 font-mono text-white">1.185400</td>
+                    <td className="px-4 py-2 text-green-400">+0.003970</td>
+                    <td className="px-4 py-2 text-gray-300">10%</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-2 font-medium text-gray-200">R1</td>
+                    <td className="px-4 py-2 text-purple-400">Engram</td>
+                    <td className="px-4 py-2 text-yellow-400">Heuristic</td>
+                    <td className="px-4 py-2 font-mono text-white">1.188500</td>
+                    <td className="px-4 py-2 text-green-400">+0.000870</td>
+                    <td className="px-4 py-2 text-gray-300">10%</td>
+                  </tr>
+                  <tr className="bg-gray-900/50">
+                    <td className="px-4 py-2 font-medium text-gray-200">R2</td>
+                    <td className="px-4 py-2 text-blue-400">TSV</td>
+                    <td className="px-4 py-2 text-yellow-400">Heuristic</td>
+                    <td className="px-4 py-2 font-mono text-green-400 font-bold">1.184903</td>
+                    <td className="px-4 py-2 text-green-400 font-bold">+0.004467</td>
+                    <td className="px-4 py-2 text-green-400 font-bold">20.5%</td>
+                  </tr>
+                  <tr className="bg-gray-900/50">
+                    <td className="px-4 py-2 font-medium text-gray-200">R2</td>
+                    <td className="px-4 py-2 text-purple-400">Engram</td>
+                    <td className="px-4 py-2 text-yellow-400">Heuristic</td>
+                    <td className="px-4 py-2 font-mono text-white">1.185472</td>
+                    <td className="px-4 py-2 text-green-400">+0.003898</td>
+                    <td className="px-4 py-2 text-gray-300">15%</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-2 font-medium text-gray-200">R3</td>
+                    <td className="px-4 py-2 text-blue-400">TSV</td>
+                    <td className="px-4 py-2 text-cyan-400">LLM</td>
+                    <td className="px-4 py-2 font-mono text-white">1.186019</td>
+                    <td className="px-4 py-2 text-green-400">+0.003351</td>
+                    <td className="px-4 py-2 text-gray-300">12%</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-2 font-medium text-gray-200">R3</td>
+                    <td className="px-4 py-2 text-purple-400">Engram</td>
+                    <td className="px-4 py-2 text-cyan-400">LLM</td>
+                    <td className="px-4 py-2 font-mono text-white">1.186845</td>
+                    <td className="px-4 py-2 text-green-400">+0.002525</td>
+                    <td className="px-4 py-2 text-gray-300">14%</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <p className="text-gray-400 text-sm mb-4">
-              3 agents with distinct strategies — Explorer (aggressive), Refiner
-              (conservative), Specialist (LR-focused) — interleaved on a single GPU.
-              Control group uses separate TSVs merged after each round (simulating git).
-              Test group will use shared Engram semantic memory.
-            </p>
-            <h4 className="text-sm font-semibold text-gray-300 mb-3">
-              Control Group Progress (8-hour run)
-            </h4>
-            <div className="space-y-3">
-              <div className="flex justify-between items-center border-b border-gray-800 pb-2">
-                <span className="text-sm text-gray-400">Agent 1 &mdash; Explorer</span>
-                <span className="font-mono text-white">1.1859</span>
-              </div>
-              <div className="flex justify-between items-center border-b border-gray-800 pb-2">
-                <span className="text-sm text-gray-400">Agent 2 &mdash; Refiner</span>
-                <span className="font-mono text-green-400 font-bold">1.1849</span>
-              </div>
-              <div className="flex justify-between items-center border-b border-gray-800 pb-2">
-                <span className="text-sm text-gray-400">Agent 3 &mdash; Specialist</span>
-                <span className="font-mono text-white">1.1886</span>
-              </div>
-            </div>
-            <p className="text-gray-500 text-xs mt-3">
-              Round 7 of ~29 &middot; ~6.4 hours remaining &middot; Last updated: March 9, 2026 9:14 AM
+            <p className="mt-4 text-xs text-gray-500">
+              Baseline val_bpb: 1.189370 &middot; Lower val_bpb is better.
             </p>
           </div>
 
-          {/* Round 1 - Single Agent (Completed) */}
-          <details className="mb-6">
-            <summary className="cursor-pointer text-gray-400 hover:text-gray-200 text-sm font-medium">
-              Round 1: Single-Agent Preliminary (Completed March 8) &rarr;
-            </summary>
-            <div className="mt-4 grid md:grid-cols-2 gap-6">
-              <div className="rounded-xl border border-blue-900/50 bg-blue-950/20 p-6">
-                <h3 className="text-lg font-semibold text-blue-400 mb-4">
-                  Control: Git + TSV
-                </h3>
-                <div className="space-y-2">
-                  <Metric label="Best val_bpb" value="1.1854" />
-                  <Metric label="Improvement" value="0.0039" />
-                  <Metric label="Hit Rate" value="10%" />
-                  <Metric label="Winning Change" value="WEIGHT_DECAY 0.2→0.1" />
-                </div>
-              </div>
-              <div className="rounded-xl border border-purple-900/50 bg-purple-950/20 p-6">
-                <h3 className="text-lg font-semibold text-purple-400 mb-4">
-                  Test: Git + Engram
-                </h3>
-                <div className="space-y-2">
-                  <Metric label="Best val_bpb" value="1.1885" />
-                  <Metric label="Improvement" value="0.0008" />
-                  <Metric label="Hit Rate" value="10%" />
-                  <Metric label="Winning Change" value="MATRIX_LR 0.04→0.03" />
-                </div>
-              </div>
+          {/* Overall Conclusion */}
+          <div className="rounded-xl border border-red-900/50 bg-red-950/20 p-6">
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-2 h-2 rounded-full bg-red-400" />
+              <h3 className="text-xl font-semibold text-red-400">
+                Conclusion: Hypothesis Not Supported for this Search Space
+              </h3>
             </div>
-            <div className="rounded-xl border border-yellow-900/50 bg-yellow-950/20 p-5 mt-4">
-              <h4 className="text-sm font-semibold text-yellow-400 mb-2">
-                Why Round 1 Was Inconclusive
-              </h4>
-              <ul className="text-gray-400 text-xs space-y-1 list-disc ml-4">
-                <li>Single agent — didn&rsquo;t test multi-agent knowledge sharing</li>
-                <li>10 experiments — too few for HNSW semantic search to build density</li>
-                <li>Heuristic agent — couldn&rsquo;t reason about Engram&rsquo;s semantic results</li>
-                <li>These limitations motivated the multi-agent Round 2 design</li>
-              </ul>
-            </div>
-          </details>
+            <p className="text-gray-400 text-sm mb-3">
+              The hypothesis that Engram semantic memory would provide a significant advantage for multi-agent
+              collaboration in this specific hyperparameter search problem was <strong>not supported</strong> by the experimental data.
+            </p>
+            <ul className="text-gray-400 text-sm space-y-2 list-disc ml-4">
+              <li>
+                <strong>Heuristic agents (R2 Control) found the best overall score:</strong> The simplest approach
+                (TSV + Heuristic) achieved the deepest minimum (val_bpb = 1.184903).
+                This suggests that in small, bounded search spaces, random exploration (even with weak heuristics)
+                can sometimes find impactful solutions by chance.
+              </li>
+              <li>
+                <strong>LLM agents provided consistent exploration, but not deeper minima:</strong> Both LLM-powered
+                groups (R3 Control & R3 Test) showed more even distributions of improvements, preventing the long plateaus
+                seen with heuristic agents. However, they did not surpass the best score found by the heuristic.
+                This indicates that for this problem, the LLM's reasoning was either too conservative or the search space was
+                too simple to benefit from complex inference.
+              </li>
+              <li>
+                <strong>Memory format (TSV vs. Engram) showed no significant advantage:</strong> Across both heuristic and LLM
+                reasoning, the choice between TSV and Engram did not produce a substantial difference in the final best val_bpb.
+              </li>
+            </ul>
+            <p className="text-gray-500 text-xs mt-3">
+              This experiment highlights that the true value of semantic memory and advanced reasoning will likely
+              emerge in more complex, unstructured search spaces (e.g., code-level changes), where keyword-based search
+              fundamentally breaks down. This aligns with Karpathy's own observations about code-level modifications.
+            </p>
+            <p className="text-gray-500 text-xs mt-2">
+              Completed: March 10, 2026 @ 3:20 PM EST
+            </p>
+          </div>
         </div>
       </section>
 
